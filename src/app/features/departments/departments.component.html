@@ -1,0 +1,41 @@
+<div class="min-h-screen bg-[#020617] text-white p-6">
+  <!-- HEADER -->
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-semibold">Departments</h2>
+
+    <button
+      (click)="showModal = true"
+      class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-xl"
+    >
+      + Add Department
+    </button>
+  </div>
+
+  <!-- LIST -->
+  <div class="grid gap-3">
+    <div *ngFor="let d of departments()" class="p-4 bg-white/5 border border-white/10 rounded-xl">
+      {{ d.name }}
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div *ngIf="showModal" class="fixed inset-0 bg-black/60 flex items-center justify-center">
+    <div class="bg-[#0b1220] p-6 rounded-xl w-full max-w-md">
+      <h3 class="text-lg font-semibold mb-4">Create Department</h3>
+
+      <input
+        [(ngModel)]="name"
+        placeholder="Department Name"
+        class="w-full h-11 px-4 rounded-xl bg-white/5 border border-white/10 mb-4"
+      />
+
+      <div class="flex gap-3">
+        <button (click)="showModal = false" class="flex-1 h-11 bg-white/5 rounded-xl">
+          Cancel
+        </button>
+
+        <button (click)="add()" class="flex-1 h-11 bg-indigo-600 rounded-xl">Create</button>
+      </div>
+    </div>
+  </div>
+</div>

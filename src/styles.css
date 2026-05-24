@@ -1,3 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+/* optional global base */
+html,
+body {
+  height: 100%;
+  background: #020617;
+  color: white;
+}

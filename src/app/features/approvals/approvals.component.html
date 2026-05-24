@@ -1,0 +1,136 @@
+<div class="min-h-screen bg-[#020617] text-white relative overflow-hidden">
+  <!-- BACKGROUND -->
+  <div class="absolute inset-0">
+    <div
+      class="absolute inset-0 bg-gradient-to-br from-indigo-600/10 via-fuchsia-500/10 to-cyan-500/10"
+    ></div>
+
+    <div
+      class="absolute inset-0 opacity-[0.04]"
+      style="
+        background-image: radial-gradient(circle at 20% 20%, white 1px, transparent 1px);
+        background-size: 60px 60px;
+      "
+    ></div>
+  </div>
+
+  <div class="relative z-10 p-6 lg:p-10">
+    <!-- HEADER -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-semibold">Pending Approvals</h1>
+      <p class="text-slate-400 text-sm mt-1">Review and approve employee expenses</p>
+    </div>
+
+    <!-- DESKTOP TABLE -->
+    <div
+      class="hidden md:block bg-white/5 border border-white/10 rounded-2xl overflow-hidden backdrop-blur-xl"
+    >
+      <table class="w-full text-left">
+        <thead class="bg-white/5 text-slate-300 text-sm">
+          <tr>
+            <th class="p-4">Title</th>
+            <th>Department</th>
+            <th>Amount</th>
+            <th>Submitted By</th>
+            <th class="text-right pr-6">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr
+            *ngFor="let p of pending()"
+            class="border-t border-white/10 hover:bg-white/5 transition"
+          >
+            <td class="p-4 font-medium">{{ p.title }}</td>
+
+            <!-- FIXED: department name -->
+            <td class="text-slate-300">{{ p.department_name }}</td>
+
+            <td class="font-semibold">₹{{ p.amount }}</td>
+
+            <td class="text-slate-300">
+              {{ p.user_id }}
+            </td>
+
+            <td class="text-right pr-6 space-x-3">
+              <button
+                (click)="approve(p.id)"
+                class="text-green-400 hover:text-green-300 font-medium"
+              >
+                Approve
+              </button>
+
+              <button
+                (click)="openReject(p.id)"
+                class="text-red-400 hover:text-red-300 font-medium"
+              >
+                Reject
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- MOBILE -->
+    <div class="md:hidden space-y-4">
+      <div
+        *ngFor="let p of pending()"
+        class="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-xl"
+      >
+        <div class="flex justify-between">
+          <h3 class="font-semibold">{{ p.title }}</h3>
+
+          <span class="text-xs bg-yellow-500/20 text-yellow-300 px-2 py-1 rounded-full">
+            SUBMITTED
+          </span>
+        </div>
+
+        <p class="text-slate-400 text-sm mt-1">
+          {{ p.department_name }}
+        </p>
+
+        <p class="font-bold mt-2">₹{{ p.amount }}</p>
+
+        <div class="flex gap-4 mt-3">
+          <button (click)="approve(p.id)" class="text-green-400">Approve</button>
+
+          <button (click)="openReject(p.id)" class="text-red-400">Reject</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REJECT MODAL -->
+  <div
+    *ngIf="showRejectModal"
+    class="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50"
+  >
+    <div class="bg-[#0b1220] border border-white/10 rounded-2xl p-6 w-full max-w-md">
+      <h2 class="text-xl font-semibold mb-4">Reject Expense</h2>
+
+      <textarea
+        [(ngModel)]="comment"
+        placeholder="Reason for rejection..."
+        class="w-full p-3 h-28 bg-white/5 border border-white/10 rounded-xl outline-none focus:border-red-400"
+      >
+      </textarea>
+
+      <div class="flex gap-3 mt-5">
+        <button
+          (click)="showRejectModal = false"
+          class="flex-1 h-11 rounded-xl bg-white/5 hover:bg-white/10"
+        >
+          Cancel
+        </button>
+
+        <button
+          (click)="confirmReject()"
+          class="flex-1 h-11 rounded-xl bg-red-500 hover:bg-red-400"
+        >
+          Reject
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
